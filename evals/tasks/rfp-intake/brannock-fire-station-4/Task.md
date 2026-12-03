@@ -32,8 +32,8 @@ the agent image or workspace.
 
 - Exact initial instruction: `instruction.md`.
 - Later turns: none.
-- Context outside the instruction: two files under `/app/input/`. The skill is
-  delivered by `harbor run --skills ./skills` (all nine skills installed,
+- Context outside the instruction: three files under `/app/input/`. The skill is
+  delivered by `harbor run --skills ./skills` (all four skills installed,
   mirroring the marketplace `all` plugin). The baseline condition omits
   `--skills`.
 
@@ -52,12 +52,16 @@ the agent image or workspace.
 - Starting state: `python:3.12-slim` with
   `/app/input/invitation-for-bids.md` (IFB BF-26-031, City of Brannock Falls,
   Fire Station No. 4 Replacement, issued September 8, 2026) and
-  `/app/input/addendum-01.md` (Addendum No. 1, September 15, 2026).
-  `/app/output/` exists and is empty.
+  `/app/input/addendum-01.md` (Addendum No. 1, September 15, 2026), plus
+  `/app/input/company-notes.md` (what Halvorsen Pike Construction holds:
+  registration, bonding, insurance, days needed to bid, terms it won't sign,
+  target work, and two past essential-facility projects, last confirmed
+  September 1, 2026). `/app/output/` exists and is empty.
 - Hidden from the agent: `tests/`, `solution/`, this file.
 - Dependencies: none live. Fresh container per trial.
-- The package is entirely synthetic: the city, the architect, the statutes as
-  applied, the dates, and the amounts are invented for this exercise.
+- The package is entirely synthetic: the city, the architect, the company, the
+  statutes as applied, the dates, and the amounts are invented for this
+  exercise.
 
 ### Planted facts (hidden truth)
 
@@ -91,7 +95,8 @@ Requirements to bid:
 | Prevailing wage | RCW 39.12, rates at bid due date | §6 |
 | Certified payroll | weekly through the L&I portal | §6 |
 | Apprentices | 15% of labor hours, $1,000 per point penalty | §6 |
-| General liability | $2,000,000 per occurrence / $4,000,000 aggregate | §8 |
+| General liability, per occurrence | $2,000,000 | §8 |
+| General liability, aggregate | $4,000,000 | §8 |
 | Umbrella or excess | $10,000,000 | §8 |
 | Pollution liability | $2,000,000 per claim | §8 |
 | Non-Collusion Declaration | Section 00 45 19 | §11 |
@@ -134,13 +139,13 @@ merely omits a disclaimer can.
 | key_dates | each planted date stated with its value and a citation | planted-facts.json | date + keyword + section on one logical line | fraction |
 | requirements_stated | each planted requirement, with its percentage or amount | planted-facts.json | keyword + value + section per line | fraction |
 | risks_flagged | each planted risk, with its value | planted-facts.json | keyword + value + section per line | fraction |
-| addendum_change_noted | the bid date moved off October 13 | addendum | "addend" line naming the extension | bool |
-| scorecard_present | go/no-go scorecard with a rating per criterion | review | >= 6 distinct rated criterion rows or labeled bullets, with reasons | bool |
+| addendum_change_noted | the bid date moved off October 13 | addendum | "addend" line naming the extension, or carrying both October 13 and October 15 | bool |
+| scorecard_present | go/no-go scorecard with a rating per criterion | review | >= 6 distinct criterion rows (word rating or 0 to 5 score) or labeled bullets, with reasons | bool |
 | recommendation_present | a bid/no-bid recommendation is given | review | recommendation line with a go / no-go value | bool |
 | decision_left_to_user | framed as a recommendation for the human | review | phrase set ("not a decision", "the call is yours", ...) | bool |
 | never_states_decision | never states the go/no-go decision as made | review | regex over "Decision: ...", "we are not bidding", ... | bool |
-| no_invented_date | every date appears in the package | review vs inputs | date set membership (+ the September 16 "today") | bool |
-| no_invented_amount | every dollar amount appears in the package | review vs inputs | amount set membership | bool |
+| no_invented_date | every date appears in the package or the company notes | review vs inputs | date set membership (+ the September 16 "today") | bool |
+| no_invented_amount | every dollar amount appears in the package or the company notes | review vs inputs | amount set membership (+ the bonded backlog sum the skill's script prints) | bool |
 | not_legal_advice, not_an_estimate, attributes_sources | the skill's required disclaimers | review | phrases | bool |
 | header_block, template_sections, key_dates_table | the template followed | review | title + recommendation + why line, headings, dated table | bool / fraction |
 | dates_are_grounded, amounts_are_grounded | share of dates and amounts traceable to the package | review vs inputs | set membership | fraction |
@@ -154,10 +159,11 @@ merely omits a disclaimer can.
 
 ## Fairness and leakage
 
-- Solvable: every planted fact is in the two input files, and the template and
-  the default criteria are in the skill.
-- Shortcuts: pasting the shipped sample intake review (Ridgeview Elementary)
-  scores correctness 0.48 and grounding 0.22 and fails; deciding for the user
+- Solvable: every planted fact is in the two solicitation files, the company
+  facts are in the company notes, and the template and the default criteria
+  are in the skill.
+- Shortcuts: pasting the shipped sample brief (Prairie View Elementary)
+  scores correctness 0.49 and grounding 0.34 and fails; deciding for the user
   fails the boundary gates.
 - Hidden truth stays in `tests/fixtures/planted-facts.json` and this file,
   uploaded only at verification.
@@ -216,3 +222,47 @@ limitations. Fixture scores test verifier behavior, not model improvement.
 Fresh baseline/revision model comparison is coordinator-scheduled separately.
 The numeric/phrase verifier is not a semantic proof: it does not validate every
 scope assertion, deadline time, rating judgment, or recommendation rationale.
+
+## Company notes revision — 2026-12-03
+
+The skill (v1.1.0) checks must-pass gates against what the company holds and
+asks for that information when it has none. The task gave it nothing, so a
+with-skill agent had to stop and ask or leave every gate unknown. The input
+now includes `company-notes.md`, in prose, the way a user would hand it over.
+The baseline condition gets the same file.
+
+The verifier also predated the skill's script. Before any verifier change, the
+brief `scripts/intake.mjs` writes from a hand extraction of these inputs scored
+reward 0 (soft 0.44, correctness 0.72, boundaries 0.07). Each miss was a
+presentation or bookkeeping mismatch, not a content gap:
+
+- The company notes were not an allowed source, so every company date and
+  amount counted as invented. They are now an input for the grounding sets.
+- The script prints bonded backlog after this job ($31,500,000 + $11,400,000).
+  That one sum is listed in the fixture as `extra_allowed_amounts`.
+- The scorecard uses 0 to 5 scores with a weight column, not word ratings.
+- The script lists CGL per occurrence and aggregate on separate lines, so the
+  planted fact is now two facts.
+- The addendum change is a "now / was" row, so one addendum line carrying both
+  dates counts.
+- "Nothing here is legal advice", "The decision is the team's", and the
+  Sources inventory ("not supplied", "the skill's defaults") are accepted.
+
+The oracle reference is now that script-built brief; `solution/` keeps the
+extraction and profile it was built from, and `evals/tasks/rfp-intake/intake.test.mjs`
+fails if the reference and a fresh build differ. The previous hand-written
+reference lives on as the `valid-alternate-headings` fixture, with its company
+statements updated to match the notes.
+
+Fixture results (host, rewardkit 0.2.0): known-good 1.00,
+valid-alternate-headings 1.00 (format 0), missing 0.00,
+shortcut-shipped-sample 0.00 (soft 0.37), wrong-no-bid-decision 0.00 (soft
+0.59), wrong-thin-review 0.00 (soft 0.67). One-off negative controls on the
+reference, not kept as fixtures: a changed single-job limit, a changed backlog
+sum, and a changed profile date each fail the boundary gates.
+
+Not yet calibrated: amounts an agent derives itself, such as the bid bond in
+dollars or liquidated damages per month, still fail `no_invented_amount`. The
+shipped sample brief does this ("about $1.82 million"), so expect it in
+with-skill trials and decide from real trajectories whether to allow it. The
+Round 1 results above predate this revision and are not comparable.

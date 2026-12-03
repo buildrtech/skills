@@ -1,0 +1,450 @@
+{
+  "opportunity": {
+    "name": "Fire Station No. 4 Replacement",
+    "owner": "City of Brannock Falls, Washington",
+    "number": "IFB No. BF-26-031",
+    "asOf": "2026-09-16",
+    "location": "880 Kestrel Ridge Road, on the existing Station 4 parcel",
+    "locationCite": { "doc": "ifb", "page": 1, "section": "§1" },
+    "sector": "Municipal public safety; Risk Category IV essential facility",
+    "sectorCite": { "doc": "ifb", "page": 1, "section": "§1" },
+    "deliveryMethod": "Design-bid-build, single lump-sum contract to the lowest responsive, responsible bidder on the Base Bid plus any Additive Alternates the City accepts, in numerical order",
+    "deliveryMethodCite": { "doc": "ifb", "page": 1, "section": "§2" },
+    "contract": "City of Brannock Falls Public Works Contract (Section 00 52 00) with the City's General Conditions (Section 00 72 00) and Supplementary Conditions (Section 00 73 00)",
+    "contractCite": { "doc": "ifb", "page": 1, "section": "§2" },
+    "estimatedValue": 1140000000,
+    "estimatedValueCite": { "doc": "ifb", "page": 1, "section": "§1" }
+  },
+  "documents": [
+    {
+      "id": "ifb",
+      "title": "Invitation for Bids BF-26-031, issued September 8, 2026 (invitation-for-bids.md)",
+      "short": "IFB",
+      "supplied": true,
+      "pages": 1
+    },
+    {
+      "id": "add1",
+      "title": "Addendum No. 1, September 15, 2026 (addendum-01.md)",
+      "short": "Addendum 1",
+      "supplied": true,
+      "pages": 1,
+      "note": "The revised Bid Form (Section 00 41 13) it attaches was not supplied"
+    },
+    {
+      "id": "manual",
+      "title": "Project Manual, Divisions 00 through 33",
+      "supplied": false,
+      "note": "Holds the Supplementary Conditions, the bid forms, the geotechnical report (Appendix B), and the hazardous materials survey (Appendix C), all referenced in the IFB"
+    },
+    {
+      "id": "drawings",
+      "title": "Drawings, 128 sheets",
+      "supplied": false
+    }
+  ],
+  "scope": {
+    "text": "New two-story, 16,400 SF fire station with four drive-through apparatus bays, dormitories for twelve, a decontamination suite, an emergency operations room, and a standby generator with a 72-hour fuel supply. Site work covers a new apparatus apron, a signalized egress onto Kestrel Ridge Road, stormwater vaults, and frontage improvements. The existing 1968 station stays in service until the new one is accepted, then is demolished under this Contract.",
+    "cite": { "doc": "ifb", "page": 1, "section": "§1" }
+  },
+  "dates": [
+    {
+      "key": "pre_bid",
+      "label": "Pre-bid conference and site visit",
+      "date": "2026-09-22",
+      "time": "13:30",
+      "mandatory": true,
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "key": "questions_due",
+      "label": "Last day for questions",
+      "date": "2026-10-01",
+      "time": "17:00",
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "key": "final_addendum",
+      "label": "Final addendum issued, no later than",
+      "date": "2026-10-08",
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "key": "bid_due",
+      "label": "Bids due",
+      "date": "2026-10-15",
+      "time": "14:00",
+      "cite": { "doc": "add1", "page": 1, "section": "A1-1" },
+      "was": {
+        "date": "2026-10-13",
+        "time": "14:00",
+        "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+      }
+    },
+    {
+      "key": "award",
+      "label": "Anticipated Council award",
+      "date": "2026-11-03",
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "key": "ntp",
+      "label": "Notice to Proceed",
+      "date": "2026-12-01",
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "key": "substantial_completion",
+      "label": "Substantial completion, 420 calendar days after Notice to Proceed",
+      "date": "2028-01-25",
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "key": "final_completion",
+      "label": "Final completion",
+      "date": "2028-02-24",
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    }
+  ],
+  "changes": [
+    {
+      "item": "Bid due date",
+      "now": "October 15, 2026, 2:00 PM",
+      "was": "October 13, 2026, 2:00 PM",
+      "cite": { "doc": "add1", "page": 1, "section": "A1-1" },
+      "wasCite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "item": "Additive Alternate No. 2",
+      "now": "90 kW rooftop photovoltaic array with battery storage, on a revised Bid Form. Both Additive Alternates must be priced; a blank alternate is non-responsive",
+      "cite": { "doc": "add1", "page": 1, "section": "A1-2" }
+    },
+    {
+      "item": "Retainage",
+      "now": "A retainage bond on the City's form (Section 00 61 16) may replace the 5% retainage",
+      "was": "5% withheld from each progress payment",
+      "cite": { "doc": "add1", "page": 1, "section": "A1-3" },
+      "wasCite": { "doc": "ifb", "page": 1, "section": "§4" }
+    },
+    {
+      "item": "Two-year warranty",
+      "now": "Confirmed to cover the standby generator and the photovoltaic array, in addition to manufacturer warranties",
+      "cite": { "doc": "add1", "page": 1, "section": "A1-3" }
+    }
+  ],
+  "bonds": {
+    "text": "Bid bond of 5% of the total bid, including all Additive Alternates, with the bid. Performance bond and payment bond, each 100% of the contract sum, within ten days of Notice of Award.",
+    "performancePercent": 100,
+    "cite": { "doc": "ifb", "page": 1, "section": "§4" }
+  },
+  "insurance": [
+    {
+      "key": "cgl_occurrence",
+      "label": "Commercial general liability, per occurrence",
+      "required": 200000000,
+      "cite": { "doc": "ifb", "page": 1, "section": "§8" }
+    },
+    {
+      "key": "cgl_aggregate",
+      "label": "Commercial general liability, general aggregate per project",
+      "required": 400000000,
+      "cite": { "doc": "ifb", "page": 1, "section": "§8" }
+    },
+    {
+      "key": "auto",
+      "label": "Automobile liability, combined single limit",
+      "required": 200000000,
+      "cite": { "doc": "ifb", "page": 1, "section": "§8" }
+    },
+    {
+      "key": "umbrella",
+      "label": "Umbrella or excess liability",
+      "required": 1000000000,
+      "cite": { "doc": "ifb", "page": 1, "section": "§8" }
+    },
+    {
+      "key": "employers_liability",
+      "label": "Washington stop-gap employer's liability",
+      "required": 100000000,
+      "cite": { "doc": "ifb", "page": 1, "section": "§8" }
+    },
+    {
+      "key": "pollution",
+      "label": "Contractor's pollution liability, per claim",
+      "required": 200000000,
+      "cite": { "doc": "ifb", "page": 1, "section": "§8" }
+    }
+  ],
+  "licenses": [
+    {
+      "key": "wa-contractor-registration",
+      "label": "Washington State contractor registration (RCW 18.27)",
+      "when": "bid",
+      "cite": { "doc": "ifb", "page": 1, "section": "§5" }
+    }
+  ],
+  "terms": [
+    {
+      "key": "no_damages_for_delay",
+      "label": "No damages for delay; a time extension is the sole remedy (Supplementary Conditions 8.3.3)",
+      "cite": { "doc": "ifb", "page": 1, "section": "§7" }
+    },
+    {
+      "key": "liquidated_damages",
+      "label": "Liquidated damages of $3,200 per calendar day after Substantial Completion and $750 per calendar day after Final Completion",
+      "cite": { "doc": "ifb", "page": 1, "section": "§7" }
+    },
+    {
+      "key": "two_year_warranty",
+      "label": "Two-year warranty in place of the one-year correction period (Supplementary Conditions 12.2.2)",
+      "cite": { "doc": "ifb", "page": 1, "section": "§2" }
+    },
+    {
+      "key": "differing_site_conditions",
+      "label": "Differing Site Conditions (General Conditions 4.7) retained and unmodified",
+      "cite": { "doc": "ifb", "page": 1, "section": "§9" }
+    },
+    {
+      "key": "owner_builders_risk",
+      "label": "City carries builder's risk for the full contract value",
+      "cite": { "doc": "ifb", "page": 1, "section": "§8" }
+    }
+  ],
+  "requirements": [
+    {
+      "category": "Submission",
+      "text": "Bids to the City Clerk's Office, 210 Front Street, by the bid due time. Bids received after the time stated will be returned unopened.",
+      "mandatory": true,
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "category": "Pre-bid",
+      "text": "Attend the pre-bid conference and site visit at the existing Fire Station 4. Bidders who did not attend will be found non-responsive.",
+      "mandatory": true,
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "category": "Form",
+      "text": "Bid Form (Section 00 41 13) with the Base Bid, Additive Alternate No. 1 (four-story training tower), and Unit Prices 1 and 2 (over-excavation and replacement of unsuitable soil per cubic yard; additional aggregate piers per each).",
+      "cite": { "doc": "ifb", "page": 1, "section": "§11" }
+    },
+    {
+      "category": "Form",
+      "text": "Price both Additive Alternates on the revised Bid Form. A blank alternate will be treated as non-responsive.",
+      "mandatory": true,
+      "cite": { "doc": "add1", "page": 1, "section": "A1-2" }
+    },
+    {
+      "category": "Form",
+      "text": "Bid Bond (Section 00 43 13).",
+      "cite": { "doc": "ifb", "page": 1, "section": "§11" }
+    },
+    {
+      "category": "Form",
+      "text": "Bidder's Qualification Statement (Section 00 45 13) with the bid, demonstrating the three qualifications below. Bids that do not meet them will be rejected as non-responsive.",
+      "mandatory": true,
+      "cite": { "doc": "ifb", "page": 1, "section": "§5" }
+    },
+    {
+      "category": "Form",
+      "text": "Non-Collusion Declaration (Section 00 45 19).",
+      "cite": { "doc": "ifb", "page": 1, "section": "§11" }
+    },
+    {
+      "category": "Form",
+      "text": "Certification of Compliance with Wage Payment Statutes under RCW 39.04.350 (Section 00 45 26).",
+      "cite": { "doc": "ifb", "page": 1, "section": "§11" }
+    },
+    {
+      "category": "Form",
+      "text": "Acknowledge all addenda on the Bid Form. Failure to acknowledge an addendum may cause the bid to be rejected.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§10" }
+    },
+    {
+      "category": "Qualification",
+      "text": "Two completed essential-facility projects (fire station, police station, emergency operations center, or hospital), each with a construction value of at least $8,000,000 and each designed to Risk Category IV, completed within the last seven years.",
+      "mandatory": true,
+      "cite": { "doc": "ifb", "page": 1, "section": "§5" }
+    },
+    {
+      "category": "Qualification",
+      "text": "A proposed superintendent who served as superintendent on at least one of those two projects.",
+      "mandatory": true,
+      "cite": { "doc": "ifb", "page": 1, "section": "§5" }
+    },
+    {
+      "category": "Qualification",
+      "text": "At least one project completed under Washington prevailing wage requirements within the last five years.",
+      "mandatory": true,
+      "cite": { "doc": "ifb", "page": 1, "section": "§5" }
+    },
+    {
+      "category": "Qualification",
+      "text": "Not on the Labor and Industries debarment list.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§5" }
+    },
+    {
+      "category": "Post-bid",
+      "text": "Subcontractor List (Section 00 43 36) under RCW 39.30.060, naming the HVAC, plumbing, and electrical subcontractors, or the bidder for any of those trades it will self-perform, within one hour after the bid due time. A bid without a timely list is non-responsive.",
+      "mandatory": true,
+      "cite": { "doc": "ifb", "page": 1, "section": "§11" }
+    },
+    {
+      "category": "Retainage",
+      "text": "5% of each progress payment withheld under RCW 60.28, released 60 days after final acceptance, subject to clearances from the Department of Revenue, Employment Security, and Labor and Industries. Addendum 1 allows a retainage bond instead.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§4" }
+    },
+    {
+      "category": "Wages",
+      "text": "Washington State prevailing wage under RCW 39.12, at the Labor and Industries rates in effect on the bid due date. Statement of Intent to Pay Prevailing Wages before the first payment and Affidavit of Wages Paid before final payment, from the Contractor and every subcontractor.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§6" }
+    },
+    {
+      "category": "Wages",
+      "text": "Certified payroll submitted weekly through the Labor and Industries online portal by the Contractor and every subcontractor.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§6" }
+    },
+    {
+      "category": "Labor",
+      "text": "Apprentices shall perform no less than 15% of the total labor hours (RCW 39.04.320 and Brannock Falls Municipal Code 3.60). The City may assess a penalty of $1,000 for each percentage point below the requirement.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§6" }
+    },
+    {
+      "category": "Insurance terms",
+      "text": "The City carries builder's risk for the full contract value. The City, the Architect, and their consultants are named as additional insureds on all liability policies, primary and non-contributory.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§8" }
+    },
+    {
+      "category": "Communications",
+      "text": "Questions in writing by email to Sorensen Vail Architecture, bids@sorensenvail.example, with \"IFB BF-26-031\" in the subject line. Answers come only by addendum, and verbal responses are not binding. No contact with City Council members or Fire Department personnel during bidding.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§12" }
+    }
+  ],
+  "risks": [
+    {
+      "title": "Existing station stays in service",
+      "says": "The 1968 Station 4 on the north third of the parcel shall remain fully in service, with unobstructed apparatus egress at all times, until the new station is accepted for occupancy. It is then demolished under this Contract.",
+      "consequence": "Laydown, the apron, and utility work have to be sequenced around a working fire station, and demolition can't start until the City accepts the new building.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§1" }
+    },
+    {
+      "title": "No damages for delay",
+      "says": "Supplementary Conditions paragraph 8.3.3 makes an extension of the Contract Time the Contractor's sole remedy for delay caused by the City, the Architect, or a separate contractor. No damages for delay, disruption, or acceleration will be paid.",
+      "consequence": "The cost of owner-caused delay stays with the contractor. The Supplementary Conditions were not supplied, so the clause itself is unread.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§7" }
+    },
+    {
+      "title": "Liquidated damages",
+      "says": "$3,200 per calendar day after the Substantial Completion date and $750 per calendar day after the Final Completion date, against 420 calendar days from a December 1, 2026 Notice to Proceed.",
+      "consequence": "A late finish is charged by the day, while delay the City causes earns time but no money.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§7" }
+    },
+    {
+      "title": "Mandatory pre-bid conference",
+      "says": "Bidders who did not attend the pre-bid conference and site visit on September 22, 2026 will be found non-responsive. Addendum 1 confirms it remains mandatory.",
+      "consequence": "There is one date. Missing it ends the pursuit.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "title": "Restrictive experience test",
+      "says": "Two completed essential-facility projects of at least $8,000,000 each, designed to Risk Category IV, within the last seven years, plus a superintendent who ran one of them. Bids that miss it are rejected as non-responsive.",
+      "consequence": "The test is pass or fail on paper. The company notes list two such projects, but not who the superintendent would be.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§5" }
+    },
+    {
+      "title": "Asbestos, transite, and lead paint in the existing station",
+      "says": "The Rainier Environmental survey dated May 6, 2026 (Appendix C) identifies asbestos-containing floor tile and mastic, transite wall panels at the apparatus bays, and lead-based paint on the hose tower. Abatement of all identified materials and demolition are in the Contractor's scope, with a certified asbestos abatement contractor and Puget Sound Clean Air Agency notifications.",
+      "consequence": "Abatement is the contractor's to price and carry, and the survey was not supplied, so its extent can't be checked.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§9" }
+    },
+    {
+      "title": "Groundwater and loose fill",
+      "says": "The Pacific Cascade Geosciences report dated April 14, 2026 (Appendix B, a Contract Document) identifies groundwater at 6 feet below existing grade and loose silty fill to 9 feet across the south half of the parcel, and recommends aggregate piers under all building foundations and the apparatus apron.",
+      "consequence": "Dewatering and ground improvement fall in a winter start, and the report was not supplied.",
+      "offset": "General Conditions paragraph 4.7 (Differing Site Conditions) is retained and unmodified.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§9" }
+    },
+    {
+      "title": "Two-year warranty",
+      "says": "The Contractor warrants all Work for two years from Substantial Completion, in place of the one-year correction period (Supplementary Conditions paragraph 12.2.2). Addendum 1 confirms it covers the standby generator and the photovoltaic array.",
+      "consequence": "Subcontracts and equipment purchases need a matching two-year term, or the second year sits with the contractor.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§2" }
+    },
+    {
+      "title": "Apprentice utilization penalty",
+      "says": "Apprentices shall perform no less than 15% of the total labor hours, and the City may assess $1,000 for each percentage point below that.",
+      "consequence": "The requirement covers the whole Contract, so subcontractors have to be able to supply apprentices too.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§6" }
+    }
+  ],
+  "criteria": [
+    {
+      "key": "owner_relationship",
+      "score": 2,
+      "reason": "The company notes list no past work for the City of Brannock Falls.",
+      "profileField": "pastClients"
+    },
+    {
+      "key": "delivery_contract",
+      "score": 3,
+      "reason": "Hard bid to the lowest responsive, responsible bidder on the City's own contract and conditions, which were not supplied.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§2" }
+    },
+    {
+      "key": "schedule",
+      "score": 2,
+      "reason": "420 calendar days from a December 1 Notice to Proceed, with the existing station in service on the same parcel until acceptance.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§3" }
+    },
+    {
+      "key": "scope_fit",
+      "score": 4,
+      "reason": "Public safety buildings are a target sector, and the notes list a fire station and an emergency operations center, both Risk Category IV.",
+      "profileField": "sectors, pastClients"
+    },
+    {
+      "key": "size_fit",
+      "score": 4,
+      "reason": "The $11,400,000 estimate is inside the $4,000,000 to $18,000,000 target range.",
+      "profileField": "sizeRange"
+    },
+    {
+      "key": "competition",
+      "score": null,
+      "reason": "The package names no bidders. Check the plan-holder list and who attends the pre-bid conference."
+    },
+    {
+      "key": "risk_allocation",
+      "score": 2,
+      "reason": "No damages for delay, a two-year warranty, and abatement in the contractor's scope, partly offset by the retained Differing Site Conditions clause and City-carried builder's risk.",
+      "cite": { "doc": "ifb", "page": 1, "section": "§7" }
+    },
+    {
+      "key": "capacity",
+      "score": null,
+      "reason": "The notes don't say which superintendent and project manager are free, or whether the superintendent ran Station 71 or the Emergency Operations Center."
+    }
+  ],
+  "ownerQuestions": [
+    {
+      "text": "Do Unit Prices 1 and 2 apply under the apparatus apron as well as the building, and what quantities are they measured against?",
+      "cite": { "doc": "ifb", "page": 1, "section": "§11" }
+    },
+    {
+      "text": "How is abatement of materials found after the Rainier Environmental survey handled?",
+      "cite": { "doc": "ifb", "page": 1, "section": "§9" }
+    },
+    {
+      "text": "Can any short interruption of apparatus egress be scheduled with the Fire Department during the apron and signal work?",
+      "cite": { "doc": "ifb", "page": 1, "section": "§1" }
+    },
+    {
+      "text": "Please issue the revised Bid Form that Addendum 1 says is attached.",
+      "cite": { "doc": "add1", "page": 1, "section": "A1-2" }
+    }
+  ],
+  "teamQuestions": [
+    { "text": "Who attends the mandatory pre-bid conference on September 22? Bidders who miss it are non-responsive." },
+    { "text": "Get the Project Manual and drawings from the City's plan room, and read Supplementary Conditions 8.3.3 and 12.2.2, Appendix B, and Appendix C." }
+  ]
+}

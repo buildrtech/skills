@@ -1,7 +1,7 @@
 # Intake review: Fire Station No. 4 Replacement, City of Brannock Falls (IFB BF-26-031)
 
 **Recommendation:** Go with conditions. This is a recommendation for Thursday's precon meeting, not a decision; the bid/no-bid call is yours.
-**Reason:** Company qualifications remain unverified; the old station stays live until the new one is accepted, abatement and ground improvement both ride on us, and Supplementary Conditions 8.3.3 pays no damages for delay while liquidated damages run $3,200 per calendar day, so the schedule is the whole bet.
+**Reason:** The company notes show the registration, the bonding room, and two qualifying projects, but pollution cover and the superintendent are unconfirmed; the old station stays live until the new one is accepted, abatement and ground improvement both ride on us, and Supplementary Conditions 8.3.3 pays no damages for delay while liquidated damages run $3,200 per calendar day, so the schedule is the whole bet.
 
 ## Calendar
 
@@ -71,22 +71,22 @@ Self-perform candidates cannot be assigned from the IFB alone; it names no struc
 
 ## Criteria assessment
 
-Scored against the default intake criteria; no company go/no-go checklist was supplied with this package.
+Scored against the default intake criteria; the company notes say there is no written go/no-go scorecard.
 
 | Criterion | Rating | Note |
 |---|---|---|
-| Owner and relationship | Unknown | No prior history with the City of Brannock Falls or Sorensen Vail is stated in the package; check the CRM before the meeting (IFB header). |
+| Owner and relationship | Unknown | The company notes list no past work for the City of Brannock Falls or Sorensen Vail; check the CRM before the meeting (IFB header). |
 | Delivery method and contract | Neutral | Design-bid-build lump sum is routine, but the contract is a City form with City General and Supplementary Conditions rather than AIA, so the risk terms are custom (IFB §2). |
 | Schedule | Unfavorable | 420 calendar days from a December 1, 2026 Notice to Proceed to January 25, 2028, with winter earthwork and a live station on the parcel (IFB §1, §3). |
-| Bonding and insurance | Neutral | Bid bond 5% and 100% performance and payment bonds are standard; the $10,000,000 umbrella and $2,000,000 pollution limits need the broker to confirm before bid (IFB §4, §8). |
-| Licensing and prequalification | Unfavorable | RCW 18.27 registration is routine, but the two Risk Category IV projects at $8,000,000 within seven years plus a matching superintendent is a pass/fail gate we must document (IFB §5). |
+| Bonding and insurance | Neutral | Bid bond 5% and 100% performance and payment bonds are standard, and the company notes show room under the $20,000,000 single-job limit and a $10,000,000 umbrella in place; nobody has asked the broker about the $2,000,000 pollution limit (IFB §4, §8). |
+| Licensing and prequalification | Neutral | RCW 18.27 registration is held, and the company notes list two Risk Category IV projects above $8,000,000 within seven years; the matching superintendent is a pass/fail gate we still have to document (IFB §5). |
 | Wage and labor | Neutral | Washington prevailing wage, weekly certified payroll, and a 15% apprentice requirement are normal for public work here but constrain sub selection (IFB §6). |
-| Scope fit | Unknown | The 16,400 SF station and $11,400,000 base estimate are stated (IFB §1); company experience and capacity were not supplied. |
+| Scope fit | Favorable | The 16,400 SF station and $11,400,000 base estimate (IFB §1) sit inside the public safety work and the $4,000,000 to $18,000,000 range in the company notes. |
 | Competition | Unknown | The package names no bidder list; the experience test likely thins the field. Ask the plan room for the plan holder list after the pre-bid (IFB §10). |
 | Risk allocation | Unfavorable | No damages for delay and full abatement and demolition responsibility, partly offset by a retained Differing Site Conditions clause and City-carried builder's risk (IFB §7, §8, §9). |
 | Documents | Unknown | 128 sheets and Divisions 00 through 33 are listed, with geotechnical and hazardous materials reports (IFB §9, §10); these were not supplied, so design completeness is unverified. |
 
-Conditions to resolve before October 15, 2026; feasibility remains unverified: confirm attendance at the mandatory pre-bid; confirm two qualifying Risk Category IV projects and the superintendent on paper; get the surety and broker to confirm the bond capacity and the umbrella and pollution limits; and get a certified abatement quote with a defined scope before the alternates are priced.
+Conditions to resolve before October 15, 2026: confirm attendance at the mandatory pre-bid; name a superintendent who ran one of the two qualifying Risk Category IV projects; ask the broker about pollution liability; and get a certified abatement quote with a defined scope before the alternates are priced.
 
 ## Clarifications
 
@@ -101,6 +101,6 @@ Submit in writing to Sorensen Vail Architecture with "IFB BF-26-031" in the subj
 
 ## Source and limitation note
 
-Every date, requirement, and risk above is cited to the Invitation for Bids BF-26-031 issued September 8, 2026 or to Addendum No. 1 dated September 15, 2026, the two documents in this package. Nothing has been read from the drawings, the Project Manual, the geotechnical report at Appendix B, or the hazardous materials survey at Appendix C; those are described only as the IFB describes them, so quantities, systems, and abatement extent stay unverified until the set is reviewed. No company go/no-go checklist or prior intake was supplied, so the scorecard uses the default intake criteria rather than your own, and the owner history and competition rows stay Unknown until someone checks the CRM and the plan holder list.
+Every date, requirement, and risk above is cited to the Invitation for Bids BF-26-031 issued September 8, 2026 or to Addendum No. 1 dated September 15, 2026, the two solicitation documents in this package; company facts come from the company notes last confirmed September 1, 2026. Nothing has been read from the drawings, the Project Manual, the geotechnical report at Appendix B, or the hazardous materials survey at Appendix C; those are described only as the IFB describes them, so quantities, systems, and abatement extent stay unverified until the set is reviewed. The company notes carry no written go/no-go scorecard, so the scorecard uses the default intake criteria rather than your own, and the owner history and competition rows stay Unknown until someone checks the CRM and the plan holder list.
 
 This review is preparation for a bid decision, not legal advice; the no-damages-for-delay clause at Supplementary Conditions 8.3.3, the two-year warranty at 12.2.2, and the abatement responsibility in Section 9 should be read by counsel or the surety before bid. It is also not an estimate: no pricing, quantities, or margin are set here, and the numbers above are the solicitation's own figures, not ours. The bid/no-bid decision stays with you at Thursday's meeting.

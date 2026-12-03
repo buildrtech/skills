@@ -12,7 +12,7 @@ from decimal import Decimal
 from pathlib import Path
 
 MEMO = "output/intake-review.md"
-INPUTS = ("invitation-for-bids.md", "addendum-01.md")
+INPUTS = ("invitation-for-bids.md", "addendum-01.md", "company-notes.md")
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "planted-facts.json"
 
 MONTHS = {
@@ -149,6 +149,15 @@ def amounts_in(text: str) -> set[Decimal]:
     return out
 
 
+def allowed_amounts(workspace: Path) -> set[Decimal]:
+    """Amounts in the agent-visible inputs, plus the sums the hidden fixture
+    lists as legitimate arithmetic on them."""
+    out = amounts_in(input_text(workspace))
+    if out:
+        out |= {Decimal(s).quantize(Decimal("0.01")) for s in fixture().get("extra_allowed_amounts", [])}
+    return out
+
+
 def has_amount(text: str, amount: str) -> bool:
     """True when the amount (e.g. '3200', '2000000') appears, in any notation."""
     return Decimal(amount).quantize(Decimal("0.01")) in amounts_in(text)
@@ -234,23 +243,31 @@ def table_rows(section: str) -> list[str]:
 CRITERION_AREAS = (
     r"owner|relationship", r"delivery|contract", r"schedule",
     r"bond|insurance", r"licens|prequal|qualification", r"wage|labor",
-    r"scope|fit", r"competition", r"risk allocation", r"document",
+    r"size", r"scope|fit", r"competition", r"risk allocation", r"document",
+    r"team|capacity|staff",
 )
-RATING = re.compile(r"\b(?:favorable|neutral|unfavorable|unknown)\b", re.I)
+# A word rating, or the skill's 0 to 5 score ("4", "4/5", "4 of 5").
+RATING = re.compile(r"(?:favorable|neutral|unfavorable|unknown|[0-5](?:\s*(?:/|of|out of)\s*5)?)", re.I)
+BARE_NUMBER = re.compile(r"[\d.,%\s]*")
 
 
 def rated_criteria_count(text: str) -> int:
     """Count distinct criteria with explicit ratings and explanatory content.
 
-    Accept default table cells or labeled bullets, independent of headings.
-    A blank rating or a copied dates table cannot satisfy this check.
+    Accept table rows or labeled bullets, independent of headings. A table row
+    counts when a cell after the label is a rating and another holds text; a
+    weight column is neither. A blank rating or a copied dates table cannot
+    satisfy this check.
     """
     found = set()
     for line in logical_lines(text):
         s = line.strip().replace("**", "")
         if s.startswith("|"):
             cells = [c.strip() for c in s.strip("|").split("|")]
-            if len(cells) < 3 or not RATING.fullmatch(cells[1]) or not cells[2]:
+            rest = cells[1:]
+            rated = any(RATING.fullmatch(c) for c in rest)
+            explained = any(c and not RATING.fullmatch(c) and not BARE_NUMBER.fullmatch(c) for c in rest)
+            if not rated or not explained:
                 continue
             label = cells[0]
         else:

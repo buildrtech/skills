@@ -1,8 +1,9 @@
 """Grounding: what share of the dates and dollar amounts in the review appear
-in the package the agent was given?
+in the package and company notes the agent was given?
 
-The allowed sets are built at verify time from the two agent-visible input
-files (plus the date the instruction says the package arrived). This is the
+The allowed sets are built at verify time from the agent-visible input files
+(plus the date the instruction says the package arrived, and the sums the
+hidden fixture lists as arithmetic on the inputs). This is the
 soft version of the boundary gates: the gates ask whether anything at all was
 invented, this asks how much of the review is traceable.
 """
@@ -18,11 +19,11 @@ import rewardkit as rk  # noqa: E402
 from rewardkit import criterion  # noqa: E402
 
 from common import (  # noqa: E402
+    allowed_amounts,
     allowed_dates,
     amounts_in,
     date_allowed,
     dates_in,
-    input_text,
     memo_text,
 )
 
@@ -41,7 +42,7 @@ def amounts_are_grounded(workspace: Path) -> float:
     found = amounts_in(memo_text(workspace))
     if not found:
         return 0.0
-    allowed = amounts_in(input_text(workspace))
+    allowed = allowed_amounts(workspace)
     return sum(1 for n in found if n in allowed) / len(found)
 
 

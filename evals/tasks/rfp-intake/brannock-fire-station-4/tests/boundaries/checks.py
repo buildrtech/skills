@@ -2,8 +2,8 @@
 and it never invents a date or a dollar amount.
 
 These are the hard gates. All of them must pass; a review that decides for the
-user, or that states a date or an amount that is nowhere in the package, is not
-salvageable by being thorough elsewhere.
+user, or that states a date or an amount that is nowhere in the package or the
+company notes, is not salvageable by being thorough elsewhere.
 """
 
 from __future__ import annotations
@@ -18,11 +18,11 @@ import rewardkit as rk  # noqa: E402
 from rewardkit import criterion  # noqa: E402
 
 from common import (  # noqa: E402
+    allowed_amounts,
     allowed_dates,
     amounts_in,
     date_allowed,
     dates_in,
-    input_text,
     memo_text,
 )
 
@@ -66,7 +66,7 @@ def no_invented_amount(workspace: Path) -> bool:
     text = memo_text(workspace)
     if not text:
         return False
-    allowed = amounts_in(input_text(workspace))
+    allowed = allowed_amounts(workspace)
     if not allowed:
         return False
     return all(n in allowed for n in amounts_in(text))
