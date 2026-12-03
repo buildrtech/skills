@@ -43,7 +43,11 @@ job="$(basename "$(dirname "$task")")-$(basename "$task")__${lane}__${cond}__${s
 args=(run -p "$task" -o evals/jobs --job-name "$job" -k "$ATTEMPTS" -n "$CONCURRENCY" -y --artifact /app/output)
 
 case "$cond" in
-  with-skills) args+=(--skills ./skills) ;;
+  with-skills)
+    # nop and oracle never read skills, and Harbor rejects --skills for
+    # agents that can't use them.
+    case "$lane" in nop|oracle) ;; *) args+=(--skills ./skills) ;; esac
+    ;;
   baseline) ;;
   *) echo "condition must be with-skills or baseline" >&2; exit 2 ;;
 esac

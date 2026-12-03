@@ -45,6 +45,16 @@ class EvalToolsTest(unittest.TestCase):
             self.assertEqual(result['args'][2], 'evals/tasks/example')
             self.assertEqual(result['args'][-1], '--quiet')
 
+    def test_skills_go_only_to_agents_that_read_them(self):
+        for lane, key in [('codex', 'OPENAI_API_KEY'), ('claude-code', 'ANTHROPIC_API_KEY')]:
+            with_skills, _ = self.run_wrapper([lane, 'with-skills'], {key: 'synthetic-key'})
+            baseline, _ = self.run_wrapper([lane, 'baseline'], {key: 'synthetic-key'})
+            self.assertIn('--skills', with_skills['args'])
+            self.assertNotIn('--skills', baseline['args'])
+        for lane in ['nop', 'oracle']:
+            result, _ = self.run_wrapper([lane, 'with-skills'])
+            self.assertNotIn('--skills', result['args'])
+
     def test_reject_directory_file_and_dangling_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
