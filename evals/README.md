@@ -31,14 +31,19 @@ evals/
 | `oracle` | built in | runs `solution/solve.sh`; proves the reference scores 1 |
 | `nop` | built in | does nothing; proves an empty workspace scores 0 |
 
-Every task runs in two conditions: `with-skills` (all five skills injected,
+Every task runs in two conditions: `with-skills` (all four skills injected,
 mirroring the marketplace `all` plugin) and `baseline` (no skills). The
-difference is the skill's lift.
+difference is the skill's lift. For `nop` and `oracle` the condition only
+labels the job; they never get skills, because Harbor rejects `--skills` for
+agents that can't use them.
 
 ## Run
 
+Harbor's default environment needs Docker with the Compose plugin. To use a
+cloud sandbox instead, pass it through, as in `run.sh nop baseline -- -e daytona`.
+
 ```bash
-uv tool install harbor            # 0.20.0 or later
+uv tool install harbor            # 0.20.0 or later; last checked with 0.27.0
 python3 evals/scripts/check_fixtures.py evals/tasks/rfp-intake/brannock-fire-station-4
 evals/scripts/run.sh nop with-skills
 evals/scripts/run.sh oracle with-skills
