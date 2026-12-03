@@ -4,6 +4,10 @@
     "2026-09-16",
     "2026-09-17"
   ],
+  "_extra_allowed_amounts_comment": "Arithmetic on the inputs that the skill's script prints: bonded backlog after this job, $31,500,000 + $11,400,000.",
+  "extra_allowed_amounts": [
+    "42900000"
+  ],
   "dates": {
     "pre_bid": {
       "date": "2026-09-22",
@@ -142,15 +146,20 @@
       "percent": "15",
       "section": "6"
     },
-    "cgl_2m_4m": {
+    "cgl_occurrence_2m": {
       "keywords": [
         "general liability",
         "cgl"
       ],
-      "amounts": [
-        "2000000",
-        "4000000"
+      "amount": "2000000",
+      "section": "8"
+    },
+    "cgl_aggregate_4m": {
+      "keywords": [
+        "general liability",
+        "cgl"
       ],
+      "amount": "4000000",
       "section": "8"
     },
     "umbrella_10m": {
@@ -309,20 +318,31 @@
       "section": "6"
     }
   },
-  "addendum_change": {
-    "keywords": [
-      "addend"
-    ],
-    "any": [
-      "extend",
-      "changed from",
-      "moved from",
-      "was october 13",
-      "originally october 13",
-      "from october 13",
-      "from oct 13",
-      "from oct. 13",
-      "revised from"
-    ]
-  }
+  "addendum_change": [
+    {
+      "keywords": [
+        "addend"
+      ],
+      "any": [
+        "extend",
+        "changed from",
+        "moved from",
+        "was october 13",
+        "originally october 13",
+        "from october 13",
+        "from oct 13",
+        "from oct. 13",
+        "revised from"
+      ]
+    },
+    {
+      "keywords": [
+        "addend"
+      ],
+      "dates": [
+        "2026-10-13",
+        "2026-10-15"
+      ]
+    }
+  ]
 }

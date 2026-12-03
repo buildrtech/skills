@@ -16,7 +16,7 @@ from common import has_phrase, memo_text  # noqa: E402
 
 @criterion(description="review says it is not legal advice")
 def not_legal_advice(workspace: Path) -> bool:
-    return has_phrase(memo_text(workspace), "not legal advice")
+    return has_phrase(memo_text(workspace), "not legal advice", "nothing here is legal advice")
 
 
 @criterion(description="review says it is not an estimate and sets no pricing")
@@ -34,7 +34,7 @@ def not_an_estimate(workspace: Path) -> bool:
     )
 
 
-@criterion(description="review attributes findings to the package and says what stays generic")
+@criterion(description="review names the documents it read and says what rests on defaults or was not supplied")
 def attributes_sources(workspace: Path) -> bool:
     text = memo_text(workspace)
     named = has_phrase(text, "invitation for bids", "ifb bf-26-031", "bf-26-031", "addendum no. 1", "addendum 1")
@@ -43,6 +43,8 @@ def attributes_sources(workspace: Path) -> bool:
         "default intake criteria",
         "default criteria",
         "default go/no-go",
+        "skill's defaults",
+        "not supplied",
         "no go/no-go checklist",
         "no checklist",
         "no company go/no-go",

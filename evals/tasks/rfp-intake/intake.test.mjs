@@ -53,6 +53,14 @@ test("bundled brief matches a fresh build exactly", () => {
   assert.equal(readFileSync(join(dir, "brief.md"), "utf8"), readFileSync(join(skill, "samples/output-intake-brief.md"), "utf8"));
 });
 
+test("the Harbor task's reference brief matches a fresh build from its solution data", () => {
+  const solution = fileURLToPath(new URL("./brannock-fire-station-4/solution/", import.meta.url));
+  const dir = mkdtempSync(join(tmpdir(), "intake-"));
+  const out = spawnSync(process.execPath, [script, join(solution, "intake-data.json"), join(solution, "company-profile.json"), "--brief", join(dir, "brief.md")], { encoding: "utf8" });
+  assert.equal(out.status, 0, out.stderr);
+  assert.equal(readFileSync(join(dir, "brief.md"), "utf8"), readFileSync(join(solution, "reference-intake-review.md"), "utf8"));
+});
+
 test("sample: go with conditions for the license, pollution cover, and a middling score", () => {
   const a = run(sample());
   assert.equal(a.verdict, "Go with conditions");

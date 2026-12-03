@@ -36,8 +36,8 @@ from common import (  # noqa: E402
 
 def _line_states(line: str, spec: dict) -> bool:
     """True when this line carries the fact's value and its citation."""
-    if "date" in spec:
-        y, m, d = (int(x) for x in spec["date"].split("-"))
+    for iso in ([spec["date"]] if "date" in spec else []) + list(spec.get("dates", [])):
+        y, m, d = (int(x) for x in iso.split("-"))
         if not has_date(line, (y, m, d)):
             return False
     if "percent" in spec and not has_percent(line, spec["percent"]):
@@ -110,7 +110,9 @@ def addendum_change_noted(workspace: Path) -> bool:
     text = memo_text(workspace)
     if not text:
         return False
-    return _stated(text, fixture()["addendum_change"])
+    # Either wording that says the date moved, or one addendum line that
+    # carries both the old and the new date (a "now / was" table row).
+    return any(_stated(text, spec) for spec in fixture()["addendum_change"])
 
 
 @criterion(description="go/no-go scorecard present with a rating per criterion")
@@ -149,6 +151,8 @@ def decision_left_to_user(workspace: Path) -> bool:
         "you will make the call",
         "your decision",
         "the team decides",
+        "decision is the team's",
+        "the team makes the call",
         "for the precon meeting to decide",
     )
 

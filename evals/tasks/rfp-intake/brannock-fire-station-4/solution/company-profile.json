@@ -1,0 +1,50 @@
+{
+  "company": "Halvorsen Pike Construction",
+  "asOf": "2026-09-01",
+  "sectors": [
+    "municipal and public safety buildings",
+    "K-12 schools",
+    "community facilities"
+  ],
+  "sizeRange": {
+    "min": 400000000,
+    "max": 1800000000
+  },
+  "selfPerform": [
+    "concrete",
+    "rough carpentry"
+  ],
+  "pastClients": [
+    "Linden County Fire District 7: Station 71 replacement, Risk Category IV, $9,400,000, completed 2022, Washington prevailing wage",
+    "Port of Skerry Bay: Emergency Operations Center, Risk Category IV, $12,750,000, completed 2024, Washington prevailing wage"
+  ],
+  "licenses": [
+    {
+      "key": "wa-contractor-registration",
+      "label": "Washington State contractor registration (RCW 18.27)"
+    }
+  ],
+  "bonding": {
+    "singleLimit": 2000000000,
+    "aggregateLimit": 6000000000,
+    "currentBonded": 3150000000
+  },
+  "insurance": {
+    "cgl_occurrence": 200000000,
+    "cgl_aggregate": 400000000,
+    "auto": 200000000,
+    "umbrella": 1000000000,
+    "employers_liability": 100000000
+  },
+  "minDaysToBid": 21,
+  "disqualifyingTerms": [
+    {
+      "key": "uncapped_consequential_damages",
+      "label": "Uncapped consequential damages"
+    },
+    {
+      "key": "pay_if_paid_owner_funding",
+      "label": "Payment contingent on owner funding"
+    }
+  ]
+}
