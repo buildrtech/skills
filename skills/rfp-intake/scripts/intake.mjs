@@ -21,7 +21,18 @@ export const DEFAULT_CRITERIA = [
 export const DEFAULT_THRESHOLDS = { go: 65, noGo: 45, maxUnknownWeight: 25 };
 const VERDICTS = { go: "Go", conditions: "Go with conditions", noGo: "No-go" };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const KEY = /^[a-z0-9][a-z0-9_-]*$/;
+
+// The right shape is not enough: 2026-02-30 or 2026-13-04 would roll over into
+// another day in the date math, and the brief would print a date that doesn't exist.
+const isDate = (v) => {
+  if (typeof v !== "string" || !DATE.test(v)) return false;
+  const [y, m, d] = v.split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+};
+const isTime = (v) => v === undefined || v === null || (typeof v === "string" && TIME.test(v));
 
 // ---------- formatting ----------
 
@@ -61,7 +72,7 @@ export function validate(data, profile) {
   const opp = data?.opportunity ?? {};
   need(typeof opp.name === "string" && opp.name, "opportunity.name is required");
   need(typeof opp.owner === "string" && opp.owner, "opportunity.owner is required");
-  need(DATE.test(opp.asOf ?? ""), "opportunity.asOf must be YYYY-MM-DD");
+  need(isDate(opp.asOf), "opportunity.asOf must be YYYY-MM-DD");
   const docs = new Map();
   for (const [i, doc] of (data?.documents ?? []).entries()) {
     need(KEY.test(doc?.id ?? ""), `documents[${i}].id must be lowercase letters, digits, - or _`);
@@ -91,11 +102,12 @@ export function validate(data, profile) {
     need(KEY.test(d?.key ?? ""), `${where}: key is invalid`);
     need(!dateKeys.has(d?.key), `${where}: key is repeated`);
     dateKeys.add(d?.key);
-    need(DATE.test(d?.date ?? ""), `${where}: date must be YYYY-MM-DD`);
-    need(d?.time === undefined || d?.time === null || /^\d{2}:\d{2}$/.test(d.time), `${where}: time must be HH:MM (24-hour)`);
+    need(isDate(d?.date), `${where}: date must be YYYY-MM-DD`);
+    need(isTime(d?.time), `${where}: time must be HH:MM (24-hour)`);
     checkCite(d?.cite, where);
     if (d?.was) {
-      need(DATE.test(d.was.date ?? ""), `${where}: was.date must be YYYY-MM-DD`);
+      need(isDate(d.was.date), `${where}: was.date must be YYYY-MM-DD`);
+      need(isTime(d.was.time), `${where}: was.time must be HH:MM (24-hour)`);
       checkCite(d.was.cite, `${where} (superseded value)`);
     }
   }
@@ -152,6 +164,7 @@ export function validate(data, profile) {
   // Profile.
   need(profile && typeof profile === "object", "A company profile is required (it may be mostly empty)");
   need(typeof profile?.company === "string" && profile.company, "profile.company is required");
+  need(profile?.asOf === undefined || profile?.asOf === null || isDate(profile.asOf), "profile.asOf must be YYYY-MM-DD");
   for (const [k, v] of Object.entries(profile?.bonding ?? {})) need(v === null || Number.isInteger(v), `profile.bonding.${k} must be integer cents or null`);
   for (const [k, v] of Object.entries(profile?.insurance ?? {})) need(v === null || Number.isInteger(v), `profile.insurance.${k} must be integer cents or null`);
   if (profile?.criteria) {

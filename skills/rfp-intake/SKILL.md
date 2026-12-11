@@ -5,7 +5,7 @@ metadata:
   summary: Prep the go/no-go meeting. Check the must-pass gates, score the opportunity on your criteria, and get a cited brief with dates, addenda changes, risks, and questions.
   tier: neutral
   stages: business-development, preconstruction
-  version: "1.1.0"
+  version: "1.1.1"
   author: Buildr
 ---
 
