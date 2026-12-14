@@ -171,6 +171,33 @@ test("citations must point at supplied pages that exist", () => {
   bad((x) => (x.data.opportunity.estimatedValue = 5e8 + 0.5), /integer cents/);
 });
 
+test("dates and times must be real calendar values, not just the right shape", () => {
+  const bad = (mutate, pattern) => {
+    const x = clean();
+    mutate(x);
+    assert.throws(() => validate(x.data, x.profile), pattern);
+  };
+  bad((x) => (x.data.dates[1].date = "2027-02-30"), /dates\[1\] \(Bids due\): date must be YYYY-MM-DD/);
+  bad((x) => (x.data.dates[1].date = "2027-13-04"), /dates\[1\] \(Bids due\): date must be YYYY-MM-DD/);
+  bad((x) => (x.data.dates[1].date = "2027-02-00"), /dates\[1\] \(Bids due\): date must be YYYY-MM-DD/);
+  bad((x) => (x.data.dates[1].time = "25:90"), /dates\[1\] \(Bids due\): time must be HH:MM \(24-hour\)/);
+  bad((x) => (x.data.dates[1].time = "14:60"), /time must be HH:MM \(24-hour\)/);
+  bad((x) => (x.data.dates[1].was = { date: "2027-04-31", cite: { doc: "rfp", page: 1 } }), /was\.date must be YYYY-MM-DD/);
+  bad((x) => (x.data.dates[1].was = { date: "2027-01-28", time: "24:00", cite: { doc: "rfp", page: 1 } }), /was\.time must be HH:MM \(24-hour\)/);
+  bad((x) => (x.data.opportunity.asOf = "2027-00-04"), /opportunity\.asOf must be YYYY-MM-DD/);
+  bad((x) => (x.profile.asOf = "2026-11-31"), /profile\.asOf must be YYYY-MM-DD/);
+
+  // Leap days, month ends, and the edges of the 24-hour clock are real.
+  const x = clean();
+  x.data.dates[1].date = "2028-02-29";
+  x.data.dates[1].time = "23:59";
+  x.data.dates[0].time = "00:00";
+  x.data.dates[1].was = { date: "2027-01-31", time: "14:00", cite: { doc: "rfp", page: 1 } };
+  x.profile.asOf = "2026-12-31";
+  assert.doesNotThrow(() => validate(x.data, x.profile));
+  assert.equal(formatDate("2028-02-29", "23:59", "ET"), "Tue Feb 29, 2028, 11:59 p.m. ET");
+});
+
 test("formatting helpers", () => {
   assert.equal(money(1820000000), "$18,200,000");
   assert.equal(money(null), "not stated");
