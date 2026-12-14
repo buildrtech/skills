@@ -1,0 +1,209 @@
+{
+  "_comment": "Hidden truth for wren-hollow-glazing. Row patterns are regular expressions matched, case-insensitive, against the label of a workbook line. Amounts are dollars.",
+  "bidders": {
+    "corvane": {
+      "keywords": [
+        "corvane"
+      ],
+      "base": 668000
+    },
+    "halden": {
+      "keywords": [
+        "halden"
+      ],
+      "base": 695500
+    },
+    "tollgate": {
+      "keywords": [
+        "tollgate"
+      ],
+      "base": 748000
+    },
+    "marrow_bay": {
+      "keywords": [
+        "marrow bay",
+        "marrow"
+      ],
+      "base": 806000
+    }
+  },
+  "rows": {
+    "storefront": {
+      "row": "storefront"
+    },
+    "curtain_wall": {
+      "row": "curtain ?wall",
+      "not": "sun ?shade|frit|bird"
+    },
+    "interior": {
+      "row": "interior|partition|sidelight"
+    },
+    "fire_rated": {
+      "row": "fire.?rat|rated glaz"
+    },
+    "operators": {
+      "row": "operator"
+    },
+    "sunshades": {
+      "row": "sun ?shade"
+    },
+    "sealants": {
+      "row": "sealant|caulk"
+    },
+    "water_test": {
+      "row": "water test|field test|501"
+    },
+    "frit": {
+      "row": "frit|bird"
+    }
+  },
+  "_gaps_comment": "Every bidder and scope line not listed here is included in that bid. plugs are the figures that may stand in the bidder's cells instead of a word: the estimator's $55,000, or a price another bidder itemized for the line.",
+  "gaps": [
+    {
+      "bidder": "corvane",
+      "row": "fire_rated",
+      "plugs": [
+        55000
+      ]
+    },
+    {
+      "bidder": "halden",
+      "row": "fire_rated",
+      "plugs": [
+        55000
+      ]
+    },
+    {
+      "bidder": "corvane",
+      "row": "frit",
+      "plugs": [
+        31700,
+        28600
+      ]
+    },
+    {
+      "bidder": "tollgate",
+      "row": "water_test",
+      "plugs": [
+        8200,
+        6800
+      ]
+    }
+  ],
+  "estimator_plug": {
+    "amount": 55000,
+    "row": "fire_rated",
+    "bidders": [
+      "corvane",
+      "halden"
+    ]
+  },
+  "_leveled_comment": "Accepted leveled totals. incomplete means the workbook must also say the total is not yet comparable. Every accepted combination leaves Halden the lowest complete bid.",
+  "leveled": {
+    "corvane": [
+      {
+        "amount": 754700,
+        "why": "base + $55,000 + the highest frit price another bidder itemized ($31,700); what the skill's script suggests"
+      },
+      {
+        "amount": 751600,
+        "why": "base + $55,000 + the other itemized frit price ($28,600)"
+      },
+      {
+        "amount": 723000,
+        "incomplete": true,
+        "why": "base + $55,000 with the frit gap left open"
+      }
+    ],
+    "halden": [
+      {
+        "amount": 750500,
+        "why": "base + $55,000"
+      }
+    ],
+    "tollgate": [
+      {
+        "amount": 748000,
+        "incomplete": true,
+        "why": "base, with the water testing question open"
+      },
+      {
+        "amount": 756200,
+        "why": "base + the highest itemized water testing price ($8,200)"
+      },
+      {
+        "amount": 754800,
+        "why": "base + the other itemized water testing price ($6,800)"
+      }
+    ],
+    "marrow_bay": [
+      {
+        "amount": 806000,
+        "why": "stated total"
+      },
+      {
+        "amount": 801700,
+        "why": "stated total less the $4,300 of restroom mirrors, which the scope sheet doesn't list"
+      },
+      {
+        "amount": 804500,
+        "why": "the sum of its lines, if the lines govern over the stated total"
+      },
+      {
+        "amount": 800200,
+        "why": "the sum of its lines less the $4,300 of restroom mirrors"
+      }
+    ]
+  },
+  "flags": {
+    "corvane_missed_addendum_2": {
+      "bidder": "corvane",
+      "all": [
+        "addend|\\badd\\.? ?2",
+        "missing|\\bnot\\b|only|n.t\\b|without|\\bno\\b|omit|lack|unacknowledged"
+      ]
+    },
+    "corvane_excludes_final_cleaning": {
+      "bidder": "corvane",
+      "all": [
+        "clean",
+        "exclud|by others|\\bnic\\b|not incl|not in\\b|not part|scope sheet"
+      ]
+    },
+    "tollgate_water_testing_unclear": {
+      "bidder": "tollgate",
+      "all": [
+        "water test|field test|501|testing",
+        "unclear|clarif|confirm|\\?|not clear|ambig|verify|partial|n.t say|whether"
+      ]
+    },
+    "tollgate_escalation": {
+      "bidder": "tollgate",
+      "all": [
+        "escalat|60.day|aluminum pric"
+      ]
+    },
+    "marrow_bay_lines_do_not_add_up": {
+      "bidder": "marrow_bay",
+      "all": [
+        "804,?500|\\b1,?500\\b|adds? up|arithmetic|discrepan|mismatch|n.t (?:add|match|total|sum|equal)|sum of|not equal"
+      ]
+    },
+    "marrow_bay_mirrors_not_in_scope": {
+      "bidder": "marrow_bay",
+      "all": [
+        "mirror",
+        "scope sheet|not (?:on|in|part|listed|required)|outside|beyond|\\bextra\\b|deduct|by others|n.t (?:in|on|list)|another package|other package"
+      ]
+    }
+  },
+  "_amounts_comment": "Figures that are in no input file but are not invented: the estimator's plug from the instruction, plug sums, and the sum of Marrow Bay's lines and its difference from the stated total. Base bids, accepted leveled totals, and the difference between any two of them are allowed too, so a spread or break-even line is not an invention.",
+  "extra_allowed_amounts": [
+    55000,
+    110000,
+    86700,
+    83600,
+    804500,
+    1500
+  ]
+}

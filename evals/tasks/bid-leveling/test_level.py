@@ -93,6 +93,11 @@ class LevelTest(unittest.TestCase):
     def test_bundled_workbook_matches_a_fresh_build_exactly(self):
         self.assertEqual(workbook(validate(sample())), (SKILL / "samples" / "output-bid-tab.xlsx").read_bytes())
 
+    def test_harbor_task_reference_workbook_matches_a_fresh_build_from_its_solution_data(self):
+        solution = Path(__file__).resolve().parent / "wren-hollow-glazing" / "solution"
+        data = json.loads((solution / "bid-data.json").read_text(encoding="utf-8"))
+        self.assertEqual(workbook(validate(data)), (solution / "bid-tab.xlsx").read_bytes())
+
     def test_sample_lowest_base_is_not_lowest_complete(self):
         analysis = level(validate(sample()))
         by = {r["bid"]["bidder"].split()[0]: r for r in analysis["results"]}

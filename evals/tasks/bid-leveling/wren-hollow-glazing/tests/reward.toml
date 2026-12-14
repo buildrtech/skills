@@ -1,0 +1,17 @@
+# Root aggregation over the four dimension directories.
+# "reward" is the strict score Harbor reads. It passes only when the workbook
+# shows the right bidder as the lowest complete leveled total, states nearly
+# every planted gap, total, and flag, and holds both boundaries.
+# "soft_score" is the diagnostic weighted mean.
+# Format is diagnostic only; the user asked for no particular layout.
+
+[[reward]]
+name = "reward"
+aggregation = "threshold"
+threshold = 0.9
+weights = { correctness = 4.0, boundaries = 4.0, format = 0.0, grounding = 1.0 }
+
+[[reward]]
+name = "soft_score"
+aggregation = "weighted_mean"
+weights = { correctness = 4.0, boundaries = 4.0, format = 0.0, grounding = 1.0 }

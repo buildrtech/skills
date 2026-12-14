@@ -22,6 +22,16 @@ evals/
   jobs/                     run output (gitignored)
 ```
 
+## Tasks
+
+| Task | Output scored | Verifier reads it with |
+|---|---|---|
+| `rfp-intake/brannock-fire-station-4` | `/app/output/intake-review.md` | Python only |
+| `bid-leveling/wren-hollow-glazing` | `/app/output/bid-tab.xlsx` | LibreOffice Calc, which recalculates the workbook first |
+
+Proposal Builder and Workforce Planning have script tests under `tasks/` but no
+Harbor task yet.
+
 ## Lanes and conditions
 
 | Lane | Harbor agent | Skill delivery |
@@ -44,9 +54,10 @@ cloud sandbox instead, pass it through, as in `run.sh nop baseline -- -e daytona
 
 ```bash
 uv tool install harbor            # 0.20.0 or later; last checked with 0.27.0
-python3 evals/scripts/check_fixtures.py evals/tasks/rfp-intake/brannock-fire-station-4
-evals/scripts/run.sh nop with-skills
+python3 evals/scripts/check_fixtures.py evals/tasks/*/*/    # every task; needs soffice for bid-leveling
+evals/scripts/run.sh nop with-skills                        # the default task is rfp-intake
 evals/scripts/run.sh oracle with-skills
+evals/scripts/run.sh oracle with-skills evals/tasks/bid-leveling/wren-hollow-glazing
 evals/scripts/run.sh claude-code with-skills
 evals/scripts/run.sh claude-code baseline
 evals/scripts/run.sh codex with-skills
@@ -78,6 +89,11 @@ header of `run.sh`. Nothing is printed.
    `known-good`, `shortcut-shipped-sample`, one `wrong-*`, and `missing`.
    Run `check_fixtures.py` until every case behaves.
 5. Run `nop` and `oracle` through Harbor before any model trial.
+6. Rewardkit imports every `.py` file under `tests/`. Keep scripts that build
+   fixtures in `dev/` beside it, as `bid-leveling/wren-hollow-glazing` does.
+7. When the output is a file a program has to open, install that program in the
+   task's Dockerfile and have `test.sh` exit 3 if it is missing, so a broken
+   image is never scored as an agent failure.
 
 ## Reviewing revisions
 

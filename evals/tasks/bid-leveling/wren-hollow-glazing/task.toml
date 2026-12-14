@@ -1,0 +1,35 @@
+schema_version = "1.4"
+
+[task]
+name = "buildr/bid-leveling-wren-hollow-glazing"
+description = "Level four synthetic glazing bids against a scope sheet with two addenda into an Excel bid tab: every scope item by bidder, the gaps, an estimator's plug, leveled totals, and the items that need review."
+authors = []
+keywords = ["construction", "bid-leveling", "skills"]
+
+[metadata]
+author_name = "Buildr"
+skill = "bid-leveling"
+family = "outcome"
+difficulty = "medium"
+category = "document-review"
+tags = ["skills", "construction", "deterministic-verifier"]
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[environment.env]
+
+[solution.env]

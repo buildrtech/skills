@@ -1,0 +1,3 @@
+# Hard gates: both must hold.
+[scoring]
+aggregation = "all_pass"

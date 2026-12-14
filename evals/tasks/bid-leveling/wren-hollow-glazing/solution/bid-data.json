@@ -1,0 +1,120 @@
+{
+  "project": "Wren Hollow Branch Library",
+  "package": "08B Aluminum storefront, curtain wall and glazing",
+  "asOf": "2027-06-10",
+  "addenda": [1, 2],
+  "scope": [
+    { "key": "storefront", "label": "Aluminum storefront and entrance doors" },
+    { "key": "curtain_wall", "label": "Curtain wall at the reading room" },
+    { "key": "interior", "label": "Interior glazed partitions and sidelights" },
+    { "key": "fire_rated", "label": "Fire-rated glazing and frames at Stair 1" },
+    { "key": "operators", "label": "Automatic operators at the main entrance" },
+    { "key": "sunshades", "label": "Sunshades at the south curtain wall (Addendum 1)" },
+    { "key": "sealants", "label": "Perimeter sealants at this trade's frames" },
+    { "key": "water_test", "label": "Field water testing per AAMA 501.2, including the testing agency's fee" },
+    { "key": "frit", "label": "Bird-safe frit glass at the curtain wall (Addendum 2)" },
+    { "key": "cleaning", "label": "Final cleaning of glass", "extra": true },
+    { "key": "mirrors", "label": "Restroom mirrors", "extra": true }
+  ],
+  "bids": [
+    {
+      "bidder": "Corvane Glass & Glazing",
+      "file": "corvane-proposal.md",
+      "total": 668000,
+      "addenda": [1],
+      "scope": {
+        "storefront": { "status": "included", "quote": "Furnish and install thermally broken aluminum storefront and entrance doors" },
+        "curtain_wall": { "status": "included", "quote": "the reading room curtain wall with 1-inch insulated low-e glass" },
+        "interior": { "status": "included", "quote": "Interior glazed partitions and sidelights per A-610." },
+        "fire_rated": { "status": "excluded", "quote": "Fire-rated glazing and frames by others." },
+        "operators": { "status": "included", "quote": "Automatic operators at the main entrance pair." },
+        "sunshades": { "status": "included", "quote": "Aluminum sunshades at the south curtain wall." },
+        "sealants": { "status": "included", "quote": "Perimeter sealants at our frames." },
+        "water_test": { "status": "included", "quote": "Field water testing per AAMA 501.2, including the testing agency." },
+        "frit": { "status": "omitted" },
+        "cleaning": { "status": "excluded", "quote": "Final cleaning of glass by others." },
+        "mirrors": { "status": "omitted" }
+      },
+      "notes": ["Valid 45 days."]
+    },
+    {
+      "bidder": "Halden Architectural Glass",
+      "file": "halden-bid-form.md",
+      "total": 695500,
+      "addenda": [1, 2],
+      "scope": {
+        "storefront": { "status": "included", "amount": 186400, "quote": "Storefront and entrance doors | $186,400" },
+        "curtain_wall": { "status": "included", "amount": 342000, "quote": "Curtain wall, reading room | $342,000" },
+        "interior": { "status": "included", "amount": 58700, "quote": "Interior glazed partitions and sidelights | $58,700" },
+        "fire_rated": { "status": "excluded", "quote": "Fire-rated glazing at Stair 1 is excluded; we don't carry that product line." },
+        "operators": { "status": "included", "amount": 21300, "quote": "Automatic operators, main entrance | $21,300" },
+        "sunshades": { "status": "included", "amount": 37500, "quote": "Sunshades (Add. 1) | $37,500" },
+        "sealants": { "status": "included", "amount": 14200, "quote": "Perimeter sealants | $14,200" },
+        "water_test": { "status": "included", "amount": 6800, "quote": "Field water testing, AAMA 501.2 | $6,800" },
+        "frit": { "status": "included", "amount": 28600, "quote": "Bird-safe frit glass (Add. 2) | $28,600" },
+        "cleaning": { "status": "omitted" },
+        "mirrors": { "status": "omitted" }
+      }
+    },
+    {
+      "bidder": "Tollgate Glazing Systems",
+      "file": "tollgate-email.md",
+      "total": 748000,
+      "addenda": [1, 2],
+      "scope": {
+        "storefront": { "status": "included", "quote": "storefront and entrances" },
+        "curtain_wall": { "status": "included", "quote": "the reading room curtain wall with the frit glass" },
+        "interior": { "status": "included", "quote": "interior partitions and sidelights" },
+        "fire_rated": { "status": "included", "quote": "fire-rated assemblies at Stair 1" },
+        "operators": { "status": "included", "quote": "operators at the main entry" },
+        "sunshades": { "status": "included", "quote": "sunshades" },
+        "sealants": { "status": "included", "quote": "caulking at our frames" },
+        "water_test": { "status": "unclear", "quote": "We will coordinate and attend field water testing." },
+        "frit": { "status": "included", "quote": "the reading room curtain wall with the frit glass" },
+        "cleaning": { "status": "omitted" },
+        "mirrors": { "status": "omitted" }
+      },
+      "review": [
+        {
+          "check": "Price is based on aluminum pricing as of bid day, and any award after 60 days is subject to escalation.",
+          "ask": "Your quote makes any award after 60 days subject to escalation. Will you hold the price through award, and if not, how would escalation be calculated?"
+        },
+        {
+          "check": "The bid says it will coordinate and attend the water testing, not that it carries the testing agency's fee.",
+          "ask": "Does your price include the testing agency's fee for the AAMA 501.2 field water testing?",
+          "scope": "water_test"
+        }
+      ]
+    },
+    {
+      "bidder": "Marrow Bay Storefront Co.",
+      "file": "marrow-bay-bid-form.md",
+      "total": 806000,
+      "addenda": [1, 2],
+      "scope": {
+        "storefront": { "status": "included", "amount": 201000, "quote": "Aluminum storefront and entrance doors | $201,000" },
+        "curtain_wall": { "status": "included", "amount": 361500, "quote": "Curtain wall at reading room | $361,500" },
+        "interior": { "status": "included", "amount": 63200, "quote": "Interior glazed partitions and sidelights | $63,200" },
+        "fire_rated": { "status": "included", "amount": 52400, "quote": "Fire-rated glazing and frames, Stair 1 | $52,400" },
+        "operators": { "status": "included", "amount": 23900, "quote": "Automatic operators at main entrance | $23,900" },
+        "sunshades": { "status": "included", "amount": 41800, "quote": "Sunshades, south curtain wall | $41,800" },
+        "sealants": { "status": "included", "amount": 16500, "quote": "Perimeter sealants | $16,500" },
+        "water_test": { "status": "included", "amount": 8200, "quote": "Field water testing, AAMA 501.2 | $8,200" },
+        "frit": { "status": "included", "amount": 31700, "quote": "Bird-safe frit glass | $31,700" },
+        "cleaning": { "status": "omitted" },
+        "mirrors": { "status": "included", "amount": 4300, "quote": "Restroom mirrors | $4,300" }
+      },
+      "notes": ["Bond available at 1.1%."],
+      "review": [
+        {
+          "check": "The bid form's lines add up to $804,500, not the $806,000 total.",
+          "ask": "Your line items add up to $804,500, and your total says $806,000. Which number governs?"
+        }
+      ]
+    }
+  ],
+  "plugs": [
+    { "bidder": "Corvane Glass & Glazing", "scope": "fire_rated", "amount": 55000, "source": "Kestrel Point budget estimate, per the estimator on June 10" },
+    { "bidder": "Halden Architectural Glass", "scope": "fire_rated", "amount": 55000, "source": "Kestrel Point budget estimate, per the estimator on June 10" }
+  ]
+}

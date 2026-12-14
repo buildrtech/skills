@@ -1,0 +1,4 @@
+# The checks in this directory are a weighted mean at weight 3. who_is_low/ is
+# an all-pass gate at the default weight 1, so a workbook that shows the wrong
+# bidder as lowest scores at most 0.75 here and cannot reach reward 1.
+weight = 3.0
